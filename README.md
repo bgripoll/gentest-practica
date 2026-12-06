@@ -1,22 +1,13 @@
-# GenTest Practica — versión 1.0.0 (línea base)
+# GenTest Practica 1.3.0 — Nueva administración
 
-**Fecha de referencia:** 22 de noviembre de 2026.  
-**Estado:** versión base documental para iniciar SemVer; se corresponde funcionalmente con la entrega denominada anteriormente «v1.9».  
-**Importante:** esta renumeración **no introduce nuevas funciones ni cambia la base de datos**. La publicación en GitHub Pages debe realizarse manualmente.
+Versión candidata. Conservar copia 1.2.1 y respaldo de Supabase. Ejecutar únicamente `supabase/migraciones/administracion_1.3.0.sql` después de verificar 1.2.1. Publicar index.html, css/ y js/ en raíz del alojamiento; no publicar documentación ni SQL. Ctrl+F5. Probar según documentacion/CONTROL_CALIDAD.md. Si falla, volver a publicar los archivos 1.2.1; la RPC adicional no cambia datos.
 
-## Archivos de referencia
-- `CHANGELOG.md`: historial a partir de la versión base y reglas de clasificación.
-- `DOCUMENTACION_VERSION_1.0.0.md`: inventario funcional, arquitectura, despliegue, base de datos y limitaciones.
-- `VERSION`: número canónico de la aplicación.
-- `actualizacion_supabase_dashboard_v7.sql`: copia de la última migración histórica. **No volver a ejecutarla por el simple cambio de número de versión**.
-
-## Instalación
-Si ya está instalada la antigua v1.9, basta publicar el código de esta entrega para unificar las etiquetas de versión. No se requiere migración SQL adicional. Se mantienen las rutas `js/` y `css/`. Para refrescar la caché puede abrirse la URL con `?v=1.0.0`.
-
-## Política de versiones
-A partir de ahora se usa `MAJOR.MINOR.PATCH`:
-- `PATCH`: corrección compatible o cambio de presentación sin nueva función.
-- `MINOR`: nueva funcionalidad compatible.
-- `MAJOR`: cambio incompatible que requiera adaptación de usuarios, API o datos.
-
-Cada nueva entrega debe actualizar `VERSION`, `CHANGELOG.md`, la documentación afectada y los parámetros de caché. Las migraciones SQL llevan una numeración independiente.
+# GenTest Practica 1.2.1 — candidata a instalación
+Actualización de seguridad desde 1.2.0. No reinstalar migraciones antiguas.
+1. Hacer copia de seguridad de Supabase y conservar el ZIP 1.2.0.
+2. En SQL Editor ejecutar supabase/preflight_1.2.1.sql. Si algún resultado no es cero, detenerse y enviar resultados. No borrar datos.
+3. Preferentemente probar en un proyecto de ensayo con esquema equivalente. Ejecutar íntegramente supabase/migraciones/seguridad_1.2.1.sql una sola vez. Es transaccional; si falla, no publicar el frontend.
+4. Publicar index.html, css/ y js/ juntos; recargar. No publicar documentación ni SQL en GitHub Pages.
+5. Probar registro, práctica, abandono, repaso, estadísticas, importación, edición, papelera, lotes y permisos con alumno y administrador. Consultar CONTROL_CALIDAD.
+La migración revoca inserción directa de preguntas; el frontend antiguo no puede importar después de migrar. Coordinar ambos cambios. No hay rollback automático: restaurar copia si es imprescindible, evitando perder actividad posterior.
+No se ha ejecutado SQL contra Supabase ni se ha probado en navegador conectado. No es una versión certificada para producción.

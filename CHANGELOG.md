@@ -1,4 +1,17 @@
+# 1.3.0 — Nueva administración (candidata)
+
+- Menú lateral contextual y rutas hash.
+- Espacios de banco y alumno, listados, operaciones colectivas.
+- Editor lateral y revisión previa de importaciones.
+- RPC administrativa de actividad y repaso.
+- Pruebas reales pendientes.
+
 # Historial de cambios — GenTest Practica
+## 1.2.0 — 06/12/2026
+Gestión avanzada de bancos: alta, edición con revisión, duplicación, selección masiva, filtros, lotes, papelera, restauración, purga condicionada, temas y exportación. SQL gestion_bancos_1.2.0.sql. Pendientes fusión y auditoría; sin pruebas reales.
+### Edición documental consolidada (mismo código)
+Nueve documentos de continuidad, archivo histórico, migraciones disponibles y matriz de pruebas. No se modifica código ni SQL. Se conserva número 1.2.0 por tratarse de documentación.
+
 
 ## [1.1.0] — 2026-11-22
 - Gestión de preguntas por banco: búsqueda, paginación, edición, activación/desactivación.
@@ -10,7 +23,6 @@
 - Limitación deliberada: no se permite renombrar un tema con preguntas desde esta interfaz sin una operación transaccional; no se borran preguntas con historial.
 - Pruebas: comprobación sintáctica local; pendiente validación con Supabase real.
 
-# Historial de cambios — GenTest Practica
 
 Se adopta [SemVer](https://semver.org/lang/es/) desde la versión **1.0.0**.
 
@@ -45,5 +57,7 @@ Se adopta [SemVer](https://semver.org/lang/es/) desde la versión **1.0.0**.
 
 Cada entrega deberá registrar fecha, cambios, archivos afectados, migraciones SQL requeridas, compatibilidad y pruebas realizadas. No se declarará una prueba en producción como realizada si no se ha ejecutado.
 
-## 1.2.0
-- Gestión individual y múltiple, lotes, papelera y revisiones de contenido.
+
+## Actualización 1.2.1
+## 1.2.1 (candidata)
+Revocación de privilegios, validación de sesiones y respuestas, acceso histórico, grupos de revisión, importación transaccional, integridad banco/tema/lote, índices y contadores retrospectivos. Sin pruebas de producción.
