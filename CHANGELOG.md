@@ -68,3 +68,7 @@ Cada entrega deberá registrar fecha, cambios, archivos afectados, migraciones S
 ## Actualización 1.2.1
 ## 1.2.1 (candidata)
 Revocación de privilegios, validación de sesiones y respuestas, acceso histórico, grupos de revisión, importación transaccional, integridad banco/tema/lote, índices y contadores retrospectivos. Sin pruebas de producción.
+
+
+## Actualización 1.3.2
+Se encapsula admin-workspace.js en una función autoejecutable para evitar colisiones globales (start, top y otros nombres internos), manteniendo las sustituciones explícitas de funciones anteriores. Sin cambios SQL ni autenticación. Pruebas: node --check de 12 scripts; instanciación de declaraciones globales en un contexto VM compartido, sin ejecutar cuerpos; referencias HTML locales verificadas. Intento de prueba Chromium bloqueado por política del entorno (ERR_BLOCKED_BY_ADMINISTRATOR); navegación y autenticación real pendientes. Entrega en COMPLETA y WEB, mismo código, WEB sin SQL ni documentación interna.
