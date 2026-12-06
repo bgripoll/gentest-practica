@@ -1,3 +1,10 @@
+# 1.3.1 — Corrección de inicialización
+
+- Renombrado `top` a `awTopBar`.
+- Icono vacío explícito para evitar solicitud favicon.ico.
+- Referencias de recursos actualizadas para evitar caché.
+- Sin nueva migración SQL. Validación funcional pendiente.
+
 # 1.3.0 — Nueva administración (candidata)
 
 - Menú lateral contextual y rutas hash.
