@@ -44,3 +44,6 @@ Se adopta [SemVer](https://semver.org/lang/es/) desde la versión **1.0.0**.
 - **2.0.0**: cambio incompatible.
 
 Cada entrega deberá registrar fecha, cambios, archivos afectados, migraciones SQL requeridas, compatibilidad y pruebas realizadas. No se declarará una prueba en producción como realizada si no se ha ejecutado.
+
+## 1.2.0
+- Gestión individual y múltiple, lotes, papelera y revisiones de contenido.
