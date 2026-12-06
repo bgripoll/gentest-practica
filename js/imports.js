@@ -18,12 +18,7 @@ async function importQuestions(){
  }
  if(!out.length)throw Error(`No hay preguntas nuevas válidas. Duplicadas: ${duplicate}; inválidas: ${invalid}.`);
  if(!confirm(`Banco: ${allBanks.find(x=>x.id===bankId)?.name}\nFilas leídas: ${rows.length}\nNuevas: ${out.length}\nDuplicadas omitidas: ${duplicate}\nInválidas omitidas: ${invalid}\n\n¿Importar las nuevas preguntas?`))return;
- const topics=[...new Set(out.map(x=>x.topic))];
- requireOk(await ensureDb().from('bank_topics').upsert(topics.map(name=>({bank_id:bankId,name})),{onConflict:'bank_id,name',ignoreDuplicates:true}));
- const existing=requireOk(await ensureDb().from('bank_topics').select('id,name').eq('bank_id',bankId));const ids=new Map(existing.map(x=>[x.name,x.id]));
- const batch=requireOk(await ensureDb().from('import_batches').insert({bank_id:bankId,filename:f.name,imported_by:user.id,imported_count:0,duplicate_count:duplicate,invalid_count:invalid}).select('id').single());
- let count=0;for(let i=0;i<out.length;i+=100){const chunk=out.slice(i,i+100).map(x=>({...x,topic_id:ids.get(x.topic),import_batch_id:batch.id}));requireOk(await ensureDb().from('questions').insert(chunk));count+=chunk.length;requireOk(await ensureDb().from('import_batches').update({imported_count:count}).eq('id',batch.id))}
- requireOk(await ensureDb().from('import_batches').update({imported_count:count}).eq('id',batch.id));
+ const count=requireOk(await ensureDb().rpc('gtp_import_questions',{b:bankId,filename:f.name,rows:out,duplicates:duplicate,invalids:invalid}));
  $('file').value='';await loadBank();await loadAdmin();message(`Importadas ${count}. Duplicadas omitidas: ${duplicate}. Inválidas: ${invalid}.`);
 }
 async function launchPreview(selectId,countId){const id=$(selectId).value;if(!id)throw Error('Crea un banco primero.');const pool=bank.filter(x=>x.bank_id===id);if(!pool.length)throw Error('Este banco no tiene preguntas.');const n=countId?Number($(countId).value):10;items=pool.sort(()=>Math.random()-.5).slice(0,n);preview=true;session={id:null,correct:0,total:items.length};pos=0;show('quiz');renderQuestion()}
