@@ -79,7 +79,7 @@ function openUserDetail(u){
  const toggle=adminEl('button',u.approved?'Bloquear usuario':'Autorizar usuario',u.approved?'danger':'secondary');toggle.disabled=u.id===user.id;
  toggle.onclick=()=>action(async()=>{requireOk(await ensureDb().from('profiles').update({approved:!u.approved}).eq('id',u.id));await loadAdmin();openUserDetail(adminUsers.find(x=>x.id===u.id));});state.append(toggle);sections.permisos.append(state);
  const perms=adminEl('div');sections.permisos.append(perms);
- action(async()=>{
+ (async()=>{
   const access=requireOk(await ensureDb().from('user_bank_access').select('bank_id').eq('user_id',u.id));
   perms.replaceChildren();
   if(!allBanks.length)perms.append(adminEl('p','Todavía no hay bancos de preguntas.','muted'));
@@ -88,7 +88,7 @@ function openUserDetail(u){
    else requireOk(await ensureDb().from('user_bank_access').delete().eq('user_id',u.id).eq('bank_id',b.id));
    message('Permisos actualizados.');
   });lab.append(cb,adminEl('span',b.name));perms.append(lab);}
- });
+ })().catch(e=>message(e.message,true));
  const statTitle=adminEl('p','Selecciona un banco para consultar los resultados individuales.','muted');sections.estadisticas.append(statTitle);
  const sel=document.createElement('select');for(const b of allBanks)sel.add(new Option(b.name,b.id));sections.estadisticas.append(sel);
  const button=adminEl('button','Ver estadísticas del banco','secondary');button.disabled=!allBanks.length;button.onclick=()=>action(()=>openBankReport(sel.value,u.id,sel.selectedOptions[0]?.textContent||''));sections.estadisticas.append(button);
