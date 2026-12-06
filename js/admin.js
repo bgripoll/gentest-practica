@@ -9,7 +9,7 @@ async function loadAdmin(){
  for(const id of ['importBank','labBank']){const sel=$(id);sel.replaceChildren();allBanks.forEach(b=>{const opt=new Option(b.name+(b.published?' · publicado':' · borrador'),b.id);sel.add(opt)})}
  const ubox=$('userList');ubox.replaceChildren();
  let lastLogins=new Map();
- try { const loginRows=requireOk(await ensureDb().rpc('admin_user_last_signins'));lastLogins=new Map((loginRows||[]).map(r=>[r.user_id,r.last_sign_in_at])); }
+ try { const loginRows=requireOk(await ensureDb().rpc('gtp_admin_access_summary'));lastLogins=new Map((loginRows||[]).map(r=>[r.user_id,r.effective_access_at])); }
  catch(e){console.warn('No se pudo consultar el último inicio de sesión. Ejecuta el SQL v5.',e);}
  const sorted=[...adminUsers].sort((a,b)=>{
   const na=[a.first_name,a.last_name].filter(Boolean).join(' ').trim()||a.email||'';
