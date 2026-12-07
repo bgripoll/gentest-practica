@@ -16,7 +16,7 @@ const adminRoot=$('admin'), legacyHead=adminRoot.firstElementChild;
 legacyHead.classList.add('hidden');
 const shell=awEl('div',undefined,'aw-shell'),side=awEl('aside',undefined,'aw-side'),work=awEl('div',undefined,'aw-work'),awTopBar=awEl('div',undefined,'aw-top'),content=awEl('div',undefined,'aw-content');
 const nav=awEl('nav'),crumb=awEl('span'),custom=awEl('section',undefined,'card aw-custom hidden');custom.id='awCustom';
-side.append(awEl('h2','✦ GenTest Practica'),awEl('p','ADMINISTRACIÓN · 2.0.0 BLOQUE G','aw-kicker'),nav);
+side.append(awEl('h2','✦ GenTest Practica'),awEl('p','ADMINISTRACIÓN · 2.0.0','aw-kicker'),nav);
 awTopBar.append(awBtn('☰',()=>shell.classList.toggle('aw-collapsed')),crumb,awBtn('Cambiar modo',()=> $('adminHome').click()),awBtn('Salir',()=> $('logout').click()));
 for(const el of [...adminRoot.children].slice(1))content.append(el);content.append(custom);work.append(awTopBar,content);shell.append(side,work);adminRoot.append(shell);
 const bankPanel=$('tab-banks'),bankList=$('bankList'),manager=$('bankManager'),importBox=awEl('div',undefined,'aw-import');
