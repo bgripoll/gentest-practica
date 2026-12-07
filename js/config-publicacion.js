@@ -6,7 +6,7 @@ window.GTP_RELEASE=Object.freeze({
   "supabaseUrl": "https://iklafanogguxcchqkuyw.supabase.co",
   "publicKey": "sb_publishable_8KlKEeNUCXStcFlL4Ei6-A_j7glL1eh",
   "siteUrl": "https://bgripoll.github.io/gentest-practica/",
-  "allowSignup": false,
-  "allowPasswordReset": false,
+  "allowSignup": true,
+  "allowPasswordReset": true,
   "privacyUrl": ""
 });
