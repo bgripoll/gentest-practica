@@ -1,6 +1,6 @@
 'use strict';
-const SUPABASE_PROJECT_URL='https://iklafanogguxcchqkuyw.supabase.co';const KEY='sb_publishable_8KlKEeNUCXStcFlL4Ei6-A_j7glL1eh';
-const $=id=>document.getElementById(id);const sections=['loading','modePicker','auth','register','pending','home','quiz','results','admin'];let db,user,profile,bank=[],history=[],progress=[],studentBanks=[],sessionsHistory=[],session=null,items=[],pos=0,answered=false,busy=false,allBanks=[],adminUsers=[],preview=false,adminDemo=false,currentMode='practice';
+const SUPABASE_PROJECT_URL=String(window.GTP_RELEASE?.supabaseUrl||'');
+const $=id=>document.getElementById(id);const sections=['loading','modePicker','auth','register','recovery','pending','campus','home','quiz','results','admin'];let db,user,profile,bank=[],history=[],progress=[],studentBanks=[],sessionsHistory=[],session=null,items=[],pos=0,answered=false,busy=false,allBanks=[],adminUsers=[],preview=false,adminDemo=false,currentMode='practice';
 const show=id=>{sections.forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'instant'})};
 let messageTimer;
 const message=(txt,error=false)=>{clearTimeout(messageTimer);const el=$('message');el.replaceChildren();el.className='msg'+(error?' error':'');el.classList.toggle('hidden',!txt);if(!txt)return;const text=document.createElement('span');text.textContent=txt;const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Cerrar aviso');close.onclick=()=>message('');el.append(text,close);if(!error&&txt.length<100)messageTimer=setTimeout(()=>message(''),3000)};
